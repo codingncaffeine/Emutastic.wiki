@@ -1,0 +1,29 @@
+**Console Notes**
+- [[Nintendo 64]]
+- [[Nintendo 3DS]]
+- [[GameCube]]
+- [[Sega Saturn|Sega-Saturn]]
+- [[Dreamcast]]
+- [[PlayStation]]
+- [[PlayStation Portable]]
+- [[TurboGrafx-CD]]
+- [[Neo Geo]]
+- [[Arcade]]
+- [[Vectrex]]
+- [[Philips CD-i]]
+- [[Atari Jaguar]]
+
+**Features**
+- [[Cheats]]
+- [[Disc-Based Systems]]
+- [[Disk Swapping]]
+- [[Portable Mode|Portable-Mode]]
+- [[RetroAchievements]]
+- [[Hardcore Compliance|Hardcore-Compliance]]
+
+**Technical**
+- [[Emulation Timing]]
+- [[Libretro Cores|Cores]]
+
+**Legal**
+- [[Privacy Policy|Privacy-Policy]]
