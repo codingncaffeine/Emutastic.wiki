@@ -171,7 +171,7 @@ The product/OS portion satisfies RA's unique-UA requirement on its own. A `core_
 
 ✅ Met. Fresh installs default to hardcore mode (per RA's recommendation). The toggle itself is reachable in one click: Preferences → RetroAchievements → "Hardcore Mode" toggle button. The toggle is clearly labelled and explains exactly what it disables. Existing users who had previously saved softcore keep their preference — only fresh installs are affected by the default.
 
-**Code reference:** Toggle — [`PreferencesWindow.xaml`](https://github.com/codingncaffeine/Emutastic/blob/main/Emutastic/Views/PreferencesWindow.xaml) (`RAHardcoreToggle`). Default value — [`ConfigurationModels.cs`](https://github.com/codingncaffeine/Emutastic/blob/main/Emutastic/Configuration/ConfigurationModels.cs) (`HardcoreMode = false`).
+**Code reference:** Toggle — [`PreferencesWindow.xaml`](https://github.com/codingncaffeine/Emutastic/blob/main/Emutastic/Views/PreferencesWindow.xaml) (`RAHardcoreToggle`). Default value — [`ConfigurationModels.cs`](https://github.com/codingncaffeine/Emutastic/blob/main/Emutastic/Configuration/ConfigurationModels.cs) (`HardcoreMode = true`).
 
 > *Hardcore state must be visibly indicated in the UI during play.*
 
