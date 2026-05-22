@@ -40,7 +40,7 @@ This page tracks how Emutastic implements every item in [RetroAchievements' hard
 
 > *Hit counts should be stored in save states (highly recommended, not strictly required).*
 
-✅ Met. The save-state save path pairs each `.state` file with a `.cheevos` side-car containing the rcheevos runtime blob from `rc_client_serialize_progress_sized`. On load, the side-car is read after a successful `retro_unserialize` and applied via `rc_client_deserialize_progress_sized`, restoring achievement hit counts and measured-progress trackers to where they were at save time. Older `.state` files without a paired side-car load successfully with current rcheevos state left untouched (no regression).
+⏳ Implemented; end-to-end verification pending before formal application. The save-state save path pairs each `.state` file with a `.cheevos` side-car containing the rcheevos runtime blob from `rc_client_serialize_progress_sized`. On load, the side-car is read after a successful `retro_unserialize` and applied via `rc_client_deserialize_progress_sized`, restoring achievement hit counts and measured-progress trackers to where they were at save time. Older `.state` files without a paired side-car load successfully with current rcheevos state left untouched (no regression). A manual round-trip test (partial-progress an achievement with a visible `N/M` measured-progress tracker → save → load → confirm the count survives) is planned before the hardcore approval application is submitted.
 
 **Code reference:** Serialize / deserialize wrappers — [`RetroAchievementsClient.cs`](https://github.com/codingncaffeine/Emutastic/blob/main/Emutastic/Services/RetroAchievementsClient.cs) (`SerializeProgress`, `DeserializeProgress`). Side-car write — [`EmulatorWindow.xaml.cs`](https://github.com/codingncaffeine/Emutastic/blob/main/Emutastic/Views/EmulatorWindow.xaml.cs) (`FinalizeSave`). Side-car read + apply — same file (`RequestLoad` and `ExecuteLoadOnEmuThread`).
 
@@ -132,8 +132,10 @@ All paths funnel through `RequestLoad`, which short-circuits with a 4-second tra
 Emutastic sends, on both the rcheevos HTTP client and the public Web API client:
 
 ```
-Emutastic/<version> (Windows 10) [core_name/<core_version>]
+Emutastic/<version> (Windows 10)
 ```
+
+The product/OS portion satisfies RA's unique-UA requirement on its own. A `core_name/<core_version>` suffix to identify the active libretro core per request is on the roadmap and will appear here once shipped.
 
 **Code reference:** UA builder — [`EmutasticUserAgent.cs`](https://github.com/codingncaffeine/Emutastic/blob/main/Emutastic/Services/EmutasticUserAgent.cs) (`Build`). rcheevos HTTP client wiring — [`RetroAchievementsClient.cs`](https://github.com/codingncaffeine/Emutastic/blob/main/Emutastic/Services/RetroAchievementsClient.cs) (`CreateRcheevosHttp`). Web API HTTP client wiring — [`RetroAchievementsService.cs`](https://github.com/codingncaffeine/Emutastic/blob/main/Emutastic/Services/RetroAchievementsService.cs) (`BuildHttp`).
 
@@ -199,7 +201,7 @@ Emutastic/<version> (Windows 10) [core_name/<core_version>]
 
 > *Privacy policy with data retention periods, server locations/countries, GDPR compliance details.*
 
-✅ Met. See the [[Privacy Policy|Privacy-Policy]] wiki page. Summary: Emutastic collects, stores, transmits, and sells no personal data; operates no servers; contains no telemetry, analytics, or crash reporting. The policy itemizes every outbound network connection (RetroAchievements, ScreenScraper, OpenVGDB, libretro buildbot, GitHub Releases) with what is sent and what is received in each case.
+✅ Met. See the [[Privacy Policy|Privacy-Policy]] wiki page. Summary: Emutastic collects, stores, transmits, and sells no personal data; operates no servers; contains no telemetry, analytics, or crash reporting. The policy itemizes every outbound network connection (RetroAchievements, ScreenScraper, ArcadeDatabase, libretro buildbot, libretro thumbnails, GitHub Releases) with what is sent and what is received in each case.
 
 ---
 
