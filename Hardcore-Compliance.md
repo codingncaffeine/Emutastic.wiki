@@ -169,7 +169,7 @@ The product/OS portion satisfies RA's unique-UA requirement on its own. A `core_
 
 > *When users log in to their RetroAchievements accounts, enabling hardcore by default is recommended, but not required. If softcore is the default, enabling hardcore must be one click/tap away and clearly indicated.*
 
-⚠ Default is softcore (recommended-but-not-required gap — see "Residual items"). The toggle itself is reachable in one click: Preferences → RetroAchievements → "Hardcore Mode" toggle button. The toggle is clearly labelled and explains exactly what it disables.
+✅ Met. Fresh installs default to hardcore mode (per RA's recommendation). The toggle itself is reachable in one click: Preferences → RetroAchievements → "Hardcore Mode" toggle button. The toggle is clearly labelled and explains exactly what it disables. Existing users who had previously saved softcore keep their preference — only fresh installs are affected by the default.
 
 **Code reference:** Toggle — [`PreferencesWindow.xaml`](https://github.com/codingncaffeine/Emutastic/blob/main/Emutastic/Views/PreferencesWindow.xaml) (`RAHardcoreToggle`). Default value — [`ConfigurationModels.cs`](https://github.com/codingncaffeine/Emutastic/blob/main/Emutastic/Configuration/ConfigurationModels.cs) (`HardcoreMode = false`).
 
@@ -230,9 +230,9 @@ The product/OS portion satisfies RA's unique-UA requirement on its own. A `core_
 
 None of the items below block any auto-fail criterion. They are noted for completeness.
 
-### Hardcore default-on (optional)
+### Hardcore default-on
 
-Section E recommends — but does not require — hardcore by default. Emutastic ships with softcore by default to let first-run users experiment with save states freely. Flipping the default for fresh installs is in scope as a "nice to have" change before application.
+Section E recommends — but does not require — hardcore by default. Emutastic ships with hardcore as the default for fresh installs (as of v1.7.0). Existing users who had previously chosen softcore are not affected.
 
 ---
 
