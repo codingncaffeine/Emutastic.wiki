@@ -2,7 +2,7 @@
 
 This page tracks how Emutastic implements every item in [RetroAchievements' hardcore-mode compliance requirements](https://docs.retroachievements.org/general/hardcore-compliance-requirements.html). Sections below mirror RA's own structure (A–H) and address each bullet on the official list.
 
-**Status**: Code implementation and documentation complete as of v1.6.5. The eligibility timeline (Section D) gates formal application until October 2026 (six-month rule). A small number of optional / verification items remain — tracked at the bottom — but nothing on the auto-fail list is outstanding.
+**Status**: Code implementation and documentation complete as of v1.6.5. The eligibility timeline (Section D) gates formal application until November 17, 2026 (six-month rule). A small number of optional / verification items remain — tracked at the bottom — but nothing on the auto-fail list is outstanding.
 
 ---
 
@@ -161,7 +161,7 @@ The product/OS portion satisfies RA's unique-UA requirement on its own. A `core_
 
 > *The emulator, or the parent emulator it is forked from, must have been publicly available for at least 6 months before it will be considered for hardcore compliance approval.*
 
-⏳ Pending. Emutastic is an original codebase, not a fork. First public release: April 2026. Earliest application date: October 2026.
+⏳ Pending. Emutastic is an original codebase, not a fork. First public release: v1.6.5 on May 17, 2026. Earliest application date: November 17, 2026.
 
 ---
 
