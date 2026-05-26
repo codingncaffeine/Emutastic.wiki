@@ -7,6 +7,23 @@ Emutastic supports two libretro N64 cores: **parallel_n64** (default) and **mupe
 | **parallel_n64** | `parallel_n64_libretro.dll` | **Default** — pairs cleanly with ParaLLEl-RDP (Vulkan); what Emutastic launches a N64 game with unless overridden per-game |
 | mupen64plus-next | `mupen64plus_next_libretro.dll` | Alternative — supports ParaLLEl-RDP (Vulkan) and GlideN64 (OpenGL); statically links GlideN64 which has teardown implications (see below) |
 
+## Visual Upgrades
+
+The N64 renders natively at 320x240. With ParaLLEl-RDP (the default renderer for both cores), upscaling is handled entirely on the GPU via Vulkan compute:
+
+| Option | Native | Upscaled (suggested) |
+|---|---|---|
+| `parallel-rdp-upscaling`* | `1x` | `4x` (sharp, fast on modern GPUs) |
+| `parallel-rdp-vi-aa` | `enabled` | `enabled` (preserves N64's VI anti-aliasing) |
+| `parallel-rdp-vi-bilinear` | `enabled` | `enabled` |
+| `parallel-rdp-super-sampled-read-back` | `False` | `True` (SSAA — heavier but cleaner) |
+
+\* Option key prefix is `parallel-n64-` for parallel_n64 or `mupen64plus-` for mupen64plus-next.
+
+> **Note:** ParaLLEl-RDP upscaling **requires a game restart** to take effect. Unlike most other cores, changing the upscaling level mid-game has no effect until the game is relaunched.
+
+If using **GlideN64** (mupen64plus-next only), resolution is instead controlled by `mupen64plus-43screensize` / `mupen64plus-169screensize`, and additional options include MSAA (up to 16x), FXAA, and texture enhancement filters (xBRZ, HQ variants).
+
 ## Graphics Plugins (mupen64plus-next)
 
 mupen64plus-next selects its RDP plugin via the `mupen64plus-rdp-plugin` core option:

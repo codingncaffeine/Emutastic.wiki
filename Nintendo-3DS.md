@@ -58,6 +58,20 @@ Bind a key or button to **Touch** in *Preferences → Controls* for 3DS just lik
 
 > The mouse-as-touchscreen path that other libretro cores use is not currently reliable in Azahar (see [RetroArch#18911](https://github.com/libretro/RetroArch/issues/18911)) — the right-stick + Touch button combo is the working path.
 
+## Visual Upgrades
+
+Azahar renders at native 400x240 (top screen). The Vulkan HW renderer supports significant upscaling:
+
+| Option | Native | Upscaled (suggested) |
+|---|---|---|
+| `citra_resolution_factor` | `1` | `4` or `5` |
+| `citra_texture_filter` | `none` | `ScaleForce` or `xBRZ` |
+| `citra_texture_sampling` | `GameControlled` | `Linear` (smoother, slight softening) |
+| `citra_use_hw_shader` | `enabled` | `enabled` |
+| `citra_use_shader_jit` | `enabled` | `enabled` |
+
+All options take effect immediately without restarting the game. Resolution factors above 5x have diminishing returns on the 3DS's small native resolution and may drop frames on mid-range GPUs.
+
 ## RetroAchievements
 
 The rcheevos library (v11.1+) includes 3DS hash support — Emutastic generates hashes correctly for `.3ds`, `.cci`, `.cia`, and `.3dsx` ROMs. However, **3DS is not yet a supported RetroAchievements system**. No achievement sets have been authored and the RA server returns "Unknown game" for all 3DS hashes.

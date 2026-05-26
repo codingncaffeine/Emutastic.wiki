@@ -42,6 +42,20 @@ Emutastic uses a **GL overlay window** to eliminate this entirely:
 
 This brought 6x internal resolution from ~52 fps to ~58+ fps. The CPU readback path is kept as an automatic fallback if the overlay fails to initialize.
 
+## Visual Upgrades
+
+Dolphin renders at native 640x480 (480p). Internal resolution upscaling dramatically improves polygon clarity:
+
+| Option | Native | Upscaled (suggested) |
+|---|---|---|
+| `dolphin_efb_scale` | `1` | `3` or `4` (1440p / 4K equivalent) |
+| `dolphin_max_anisotropy` | `0` | `4` (16x anisotropic) |
+| `dolphin_force_true_color` | `enabled` | `enabled` |
+| `dolphin_pixel_lighting` | `disabled` | `enabled` (per-pixel lighting, slightly heavier) |
+| `dolphin_anti_aliasing` | `0` | `2` or `4` |
+
+All options take effect immediately without restarting the game. Performance at 3x–4x is smooth on modern GPUs; 5x–6x is viable on high-end cards but may cause frame drops in GPU-heavy scenes.
+
 ## AMD / Intel GPU Compatibility Mode
 
 Some AMD Radeon (notably integrated/laptop chips on Minisforum-class mini PCs) and Intel Arc GL drivers misrender Dolphin libretro's framebuffer indirection — the game ends up tucked into the bottom-left corner of the window with the rest of the area blank. NVIDIA's GL driver tolerates the FBO indirection fine; AMD/Intel sometimes don't.

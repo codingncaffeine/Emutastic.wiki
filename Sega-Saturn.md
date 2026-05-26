@@ -49,6 +49,20 @@ If you previously had Saturn working with Kronos, the same BIOS files will work 
 
 Saturn `.chd`s identify and unlock achievements end-to-end via the libchdr-backed cdreader (v1.6.9). `.cue+.bin` continues to work through rcheevos's default reader. See [[RetroAchievements]] for the integration overview.
 
+## Visual Upgrades (Kronos Only)
+
+The default Beetle Saturn core is software-rendered with no upscaling options. Kronos (`kronos_libretro.dll`) has an OpenGL HW renderer with limited but effective visual upgrades:
+
+| Option | Native | Upscaled (suggested) |
+|---|---|---|
+| `kronos_resolution_mode` | `original` | `4X` |
+| `kronos_meshmode` | `disabled` | `enabled` (improved mesh transparency) |
+| `kronos_bandingmode` | `disabled` | `enabled` (reduced color banding) |
+
+Options take effect immediately without restarting the game. Saturn's architecture limits what GPU upscaling can do compared to PS1 or N64, but 4X resolution still makes a noticeable difference on 2D and 3D titles alike.
+
+> **Reminder:** Kronos save states only work within the same session — see the save state note above.
+
 ## Performance Notes
 
 Beetle Saturn is software-only. On a modern x64 desktop (Ryzen 5 / Core i5 from 2018 or newer) it holds full speed at native resolution without breaking a sweat. If you want widescreen hacks or upscaled output, that's Kronos territory.

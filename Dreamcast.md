@@ -20,6 +20,20 @@ Getting battery saves to work requires satisfying **five** conditions simultaneo
 
 Dreamcast `.chd`s identify and unlock achievements end-to-end (v1.6.9). The libchdr-backed cdreader handles the GD-ROM HD-area canonical-anchor rebase that Dreamcast PVDs depend on — see [[RetroAchievements]] for the implementation detail. `.gdi`, `.cdi`, and `.cue+.bin` continue to work through rcheevos's default reader.
 
+## Visual Upgrades
+
+Out of the box, Dreamcast renders at native 640x480. The Flycast core has strong upscaling support — change these in **Preferences → Cores → Flycast Options** or per-game:
+
+| Option | Native | Upscaled (suggested) |
+|---|---|---|
+| `reicast_internal_resolution` | `640x480` | `1920x1440` or `2560x1920` |
+| `reicast_anisotropic_filtering` | `4x` | `16x` |
+| `reicast_texupscale` | `1x` | `4x` (xBRZ texture upscaling) |
+| `reicast_mipmapping` | `enabled` | `enabled` |
+| `reicast_alpha_sorting` | `per-triangle` | `per-pixel` (most accurate, slightly heavier) |
+
+All options take effect immediately without restarting the game.
+
 ## 30fps Games Running at 2x Speed
 
 Some Dreamcast titles run at native **30fps** — they advance two game frames per `retro_run()` and produce ~33ms of audio per call. A Stopwatch-primary loop that waits one `targetFrameMs` (16.7ms) between calls runs the game at 2x speed.
