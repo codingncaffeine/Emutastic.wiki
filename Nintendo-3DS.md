@@ -57,3 +57,13 @@ Touch input on 3DS is driven through the **right analog stick** (cursor) and the
 Bind a key or button to **Touch** in *Preferences → Controls* for 3DS just like any other button. On a controller, right-stick-click is the natural fit and matches the libretro convention.
 
 > The mouse-as-touchscreen path that other libretro cores use is not currently reliable in Azahar (see [RetroArch#18911](https://github.com/libretro/RetroArch/issues/18911)) — the right-stick + Touch button combo is the working path.
+
+## RetroAchievements
+
+The rcheevos library (v11.1+) includes 3DS hash support — Emutastic generates hashes correctly for `.3ds`, `.cci`, `.cia`, and `.3dsx` ROMs. However, **3DS is not yet a supported RetroAchievements system**. No achievement sets have been authored and the RA server returns "Unknown game" for all 3DS hashes.
+
+The rcheevos console ID for 3DS is **62** (`RC_CONSOLE_NINTENDO_3DS`). Note: this differs from the RA web API's console numbering.
+
+### Encrypted ROM Hashing
+
+3DS cartridge dumps can be encrypted (NCCH encryption). The rcheevos hash function requires AES key derivation callbacks (`get_3ds_ncch_normal_keys`, `get_3ds_cia_normal_key`) to decrypt partition headers during hashing. Emutastic implements the 3DS key scrambler algorithm: `NormalKey = ROL128((ROL128(KeyX, 2) XOR KeyY) + C, 87)` where C = `0x1FF9E9AAC5FE0408024591DC5D52768A`. Decrypted dumps hash without needing these callbacks.

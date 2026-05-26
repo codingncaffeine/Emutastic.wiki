@@ -51,6 +51,35 @@ Region detection comes from the No-Intro filename suffix (`(USA)`, `(Japan)`, `(
 
 Save states are **not portable between cores**. A state saved on Beetle PSX HW cannot be loaded on Beetle PSX (software) and vice versa — the snapshot format is core-specific. If you switch the PS1 core for a game your existing states for that game become unreadable from the new core (the files stay on disk; clicking them shows "Failed to load").
 
+## Controllers
+
+### DualShock (Default)
+
+Emutastic sets the PS1 controller type to **DualShock** (`RETRO_DEVICE_SUBCLASS(RETRO_DEVICE_ANALOG, 1)` = device 517) via `retro_set_controller_port_device`. This gives both d-pad and analog stick input out of the box.
+
+The core option `beetle_psx_hw_analog_toggle` controls the emulated DualShock's analog LED behavior:
+
+| Value | Behavior |
+|---|---|
+| `disabled` (default) | Locked in analog mode — sticks always active, no toggle combo |
+| `enabled` | Toggle combo available, starts in **digital** mode (sticks off) |
+| `enabled-analog` | Toggle combo available, starts in **analog** mode (sticks on) |
+
+The default (`disabled`) is the right choice for most users — analog sticks just work. The toggle combo (**L1+L2+R1+R2+Select+Start**, held ~1 second) is only relevant when `enabled` or `enabled-analog` is set, for the rare pre-1997 title that rejects analog-mode controllers entirely.
+
+### Digital Controller (Fallback)
+
+If a title doesn't respond to input with DualShock active, switch the controller type to **PlayStation Controller** in the per-game core preferences. This emulates the original SCPH-1080 digital pad (d-pad only, no sticks). Pre-1997 titles that only understand the 0x41 SIO protocol may need this.
+
+### Implementation Notes
+
+A few things that tripped us up and may help other frontend developers:
+
+- **Device type 517 is only for `retro_set_controller_port_device`.** The core polls input via `input_state_cb` using base types: `RETRO_DEVICE_JOYPAD` (1) for buttons, `RETRO_DEVICE_ANALOG` (5) for stick axes. Never 517.
+- **Save state loads reset controller ports.** After `retro_unserialize`, the core rebuilds its internal device pointers. You must re-call `retro_set_controller_port_device` with the correct type post-unserialize, or input reverts to the default digital pad.
+- **Analog axis range is -32767 to +32767.** XInput produces -32768 at full deflection on some axes. Passing -32768 to the core causes the PS1's 0-255 analog mapping to underflow and wrap to the opposite direction. Clamp to -32767.
+- **`software_fb` should stay enabled** (core default). Disabling it (`beetle_psx_hw_renderer_software_fb = disabled`) breaks framebuffer effects — ground textures, pause menu backgrounds, and screen transitions in titles that read/write the PS1 framebuffer directly.
+
 ## Multi-Disc Games
 
 Drop a folder of `(Disc 1).cue / (Disc 2).cue / ...` and Emutastic auto-bundles them into a single `.m3u` library entry. In-game disk swap defaults to **L3 + Start**. See [[Disk Swapping]] for the full per-console behavior — Beetle PSX HW (and SW) both correctly handle the deferred-insert timing required for the CD audio engine to spin down between discs.
