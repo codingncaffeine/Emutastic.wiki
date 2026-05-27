@@ -15,6 +15,7 @@
 
 **Features**
 - [[Cheats]]
+- [[Cloud Sync|Cloud-Sync]]
 - [[Disc-Based Systems]]
 - [[Disk Swapping]]
 - [[Portable Mode|Portable-Mode]]
