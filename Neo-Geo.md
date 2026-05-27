@@ -49,11 +49,11 @@ Three files required, all in `[DataRoot]/System/`:
 
 Download the **Neo Geo CD** DAT file from Preferences → Cores / Extras for automatic title and artwork detection during import. The DAT is the libretro mirror of Redump's NGCD set — SHA1-indexed against the data track (Track 01) of each disc.
 
-### RetroAchievements (status: pending)
+### RetroAchievements
 
-NeoCD identification routes through `RC_CONSOLE_NEO_GEO_CD` (rcheevos console 56) using content-hash of the data track. **Achievement triggers do not fire yet** — that depends on a CD-mode byteswap shadow buffer landing in Geolith upstream. The cart-side patch carmiker shipped only covers the 64 KB cart MAINRAM; CD games need the 2 MB PRAM exposed with the same FBNeo-compatible byte order. He's indicated this is a small follow-up (potentially a single coordinated change to the existing shadow logic). Once it lands and the libretro buildbot picks it up, NGCD achievements will start firing automatically.
+Neo Geo CD achievements are fully working as of v1.7.2. Identification routes through `RC_CONSOLE_NEO_GEO_CD` (rcheevos console 56) using content-hash of the data track. The CD-mode byteswap shadow buffer (carmiker's follow-up to the cart-side patch) exposes the 2 MB PRAM in FBNeo-compatible byte order so achievement triggers fire correctly.
 
-**Format requirements when achievements start working:** the disc must be in `.cue` + `.bin` (or `.iso` for data-only games). **`.chd` will NOT work for achievement hashing** — RetroAchievements' hash reader only understands `.cue`/`.gdi`/`.iso`, not CHD's compressed hunks. This is a general RA limitation that applies to every CD-based system (PS1, Saturn, SegaCD, TGCD, NGCD), not NGCD-specific. CHD is still fine for *launching* games — the limitation is only on the achievement-identification step. If you keep your NGCD discs as CHDs today, the easiest path will be to convert just the few you want achievements on via `chdman extractcd -i game.chd -o game.cue` (~30 seconds per disc, one-time). Emutastic's cue+bin importer has some rough edges with multi-track dumps today (occasional phantom library entries from sidecar `.bin` files); a hardening pass is planned for when this becomes the active use case.
+All disc formats work for identification — `.chd`, `.cue` + `.bin`, and `.iso`. Emutastic's libchdr-backed cdreader handles CHD hashing natively, so unlike RetroArch there is no need to convert CHDs to cue+bin for achievement support.
 
 ## Credits
 
