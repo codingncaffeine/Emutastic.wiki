@@ -44,8 +44,9 @@ Emutastic makes outbound HTTPS requests to the following third-party services, o
 | ScreenScraper API (`screenscraper.fr/api2/`) | User opted into artwork / metadata fetching and entered ScreenScraper credentials | ScreenScraper credentials, ROM filenames / hashes | Cover art, screenshots, video previews, game metadata |
 | Arcade Italia / progettoSNAPS (`adb.arcadeitalia.net/service_scraper.php`) | Metadata refresh on an arcade game | Arcade game short name (e.g. `galaga`) | Title screen, marquee, flyer, screenshot URLs, metadata |
 | Libretro thumbnails (`thumbnails.libretro.com`) | Artwork fetch fallback when ScreenScraper / OpenVGDB don't have coverage | Anonymous request for `<system>/<category>/<title>.png` | PNG thumbnail image |
+| OpenVGDB cover art (`gamefaqs.gamespot.com`, `raw.githubusercontent.com`, `art.gametdb.com`) | Box-art fallback when libretro thumbnails has no image for a matched game | Anonymous image request for the cover-art URL stored in OpenVGDB | Cover-art image (JPG / PNG) |
 
-OpenVGDB is **not** a network service in Emutastic — the application ships an embedded copy of the OpenVGDB SQLite database (`Assets\openvgdb.sqlite`) and queries it locally. No network traffic is generated for OpenVGDB lookups.
+OpenVGDB itself is **not** a network service — the application ships an embedded copy of the OpenVGDB SQLite database (`Assets\openvgdb.sqlite`) and queries it locally, so game matching and text metadata (title, developer, genre, etc.) generate no network traffic. Box art is the exception: when a matched game has no libretro thumbnail, Emutastic downloads the cover image from the third-party URL stored in OpenVGDB's `releaseCoverFront` field — see the OpenVGDB cover-art row above.
 
 ### Downloadable assets (Preferences → Extras)
 

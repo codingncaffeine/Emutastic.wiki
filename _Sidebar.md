@@ -14,6 +14,7 @@
 - [[Atari Jaguar]]
 
 **Features**
+- [[Artwork & Metadata|Artwork-and-Metadata]]
 - [[Cheats]]
 - [[Cloud Sync|Cloud-Sync]]
 - [[Disc-Based Systems]]

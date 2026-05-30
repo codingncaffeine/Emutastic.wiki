@@ -21,6 +21,7 @@ These notes document real problems encountered while building the frontend and t
 
 ## Features
 
+- [[Artwork & Metadata|Artwork-and-Metadata]] — OpenVGDB by default (no account); ScreenScraper becomes primary when you log in, adding 3D box art and manuals
 - [[Cheats]] — per-game cheats, library database import, code formats per system
 - [[Cloud Sync]] — GitHub-based battery save and database sync across PCs, optional AES-256-GCM encryption
 - [[Disc-Based Systems]] — .cue/.chd support, region detection, BIOS lookup
