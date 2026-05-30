@@ -12,7 +12,7 @@ Sync your battery saves and library database across multiple PCs using your GitH
 | Artwork / video snaps | No | Re-downloaded on demand from ScreenScraper / libretro |
 | Screenshots / recordings | No | Local only |
 
-The library database includes your game metadata, ratings, favorites, collections, play time, and RetroAchievements cache — everything needed to rebuild your library view on a second PC.
+The library database includes your game metadata, ratings, favorites, collections, play time, **per-game notes**, and RetroAchievements cache — everything needed to rebuild your library view on a second PC. Because your notes are stored in the library database, they sync across PCs automatically — no separate setup or upload.
 
 ## Setup
 

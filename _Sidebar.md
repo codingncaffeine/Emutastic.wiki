@@ -20,6 +20,7 @@
 - [[Disk Swapping]]
 - [[Portable Mode|Portable-Mode]]
 - [[RetroAchievements]]
+- [[ROM Hacks|ROM-Hacks]]
 - [[Hardcore Compliance|Hardcore-Compliance]]
 
 **Technical**

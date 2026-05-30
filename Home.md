@@ -27,4 +27,5 @@ These notes document real problems encountered while building the frontend and t
 - [[Disk Swapping]] — multi-disc auto-bundling, in-game swap chord, per-console behavior
 - [[Portable Mode]] — USB-friendly self-contained install, `portable.txt` and `--portable` triggers
 - [[RetroAchievements]] — rcheevos integration: CRT linking, DLL placement, memory regions, auth flow, HTTP bridging
+- [[ROM Hacks|ROM-Hacks]] — apply IPS/BPS/UPS patches in memory, hacked games as separate library entries, supported systems
 - [[Emulation Timing]] — Audio-driven vs Stopwatch loops, 30fps game handling, HW core timing
