@@ -29,5 +29,8 @@
 - [[Libretro Cores|Cores]]
 - [[Log Files|Log-Files]]
 
+**Platforms**
+- [[Emutastic on Linux|Linux]]
+
 **Legal**
 - [[Privacy Policy|Privacy-Policy]]

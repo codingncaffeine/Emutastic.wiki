@@ -30,3 +30,7 @@ These notes document real problems encountered while building the frontend and t
 - [[RetroAchievements]] — rcheevos integration: CRT linking, DLL placement, memory regions, auth flow, HTTP bridging
 - [[ROM Hacks|ROM-Hacks]] — apply IPS/BPS/UPS patches in memory, hacked games as separate library entries, supported systems
 - [[Emulation Timing]] — Audio-driven vs Stopwatch loops, 30fps game handling, HW core timing
+
+## Platforms
+
+- [[Emutastic on Linux|Linux]] — the native Linux port: install, what's different (paths, logs, rendering), cloud sync interop with Windows
