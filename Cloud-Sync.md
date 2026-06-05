@@ -1,6 +1,6 @@
 # Cloud Sync
 
-Sync your battery saves and library database across multiple PCs using your GitHub account. A private repository is created automatically — no setup required beyond signing in.
+Sync your battery saves and library database across multiple PCs using your GitHub account. A private repository is created automatically — no setup required beyond signing in. PCs can also opt out of sharing and keep their own private cloud backup instead — see [One shared repo, or one per PC](#one-shared-repo-or-one-per-pc).
 
 ## What Gets Synced
 
@@ -34,6 +34,20 @@ You only sign in once. The token is stored securely on your PC and persists acro
 
 **Sync Now:** Click this button in Preferences → Backups to run a full bidirectional sync. This compares every battery save and the library database against the remote, uploading anything newer locally and downloading anything newer remotely. Use this when setting up a second PC or after playing offline for a while.
 
+**Only changes transfer.** A sync where nothing changed reports `0 up, 0 down`. Downloaded files keep the timestamp they were uploaded with, so a file you only ever downloaded is never mistaken for a local edit. The library database is compared by content, and each PC tracks what it last synced — your changes upload, another machine's changes download, and an unchanged database transfers nothing.
+
+## One Shared Repo, or One Per PC
+
+By default every PC signed into the same GitHub account shares one repository (`emutastic-saves`), which is what makes saves and your library follow you between machines.
+
+If you *don't* want a particular PC to participate in that — a kids' PC, a test machine, a PC whose library you deliberately keep different — turn on **Make this PC unique — don't share saves or library with other PCs** in Preferences → Backups. That PC then backs up to its own repository, named after the machine (e.g. `emutastic-saves-gamingrig`):
+
+- Its saves and library database are still backed up to the cloud
+- They stay unique to that PC — they won't appear on your other machines, and your other machines can never overwrite them
+- The setting is per-PC: each machine decides for itself, and flipping it never deletes anything — both repositories remain in your GitHub account
+
+Turning the toggle off rejoins the shared repository, with the normal newer-wins rules deciding what transfers on the next sync.
+
 ## Encryption (Optional)
 
 By default, saves are uploaded as-is to your private repo. Since the repo is private, only you can see it. If you want an extra layer of security, enable encryption:
@@ -52,6 +66,8 @@ By default, saves are uploaded as-is to your private repo. Since the repo is pri
 
 **Changing your passphrase:** If you need to change your passphrase, disable encryption, run "Sync Now" (uploads everything unencrypted), then re-enable with the new passphrase and sync again. There is no in-place re-encryption.
 
+**Turning encryption on or off later:** The first sync after flipping the setting re-uploads your saves in the new format and automatically removes the old copies from the repo, so exactly one copy of each file ever exists remotely. Expect that one sync to take noticeably longer than usual — every file transfers once. (The removed copies remain recoverable through the repo's commit history.)
+
 ## Viewing Your Saves on GitHub
 
 Your `emutastic-saves` repo is a normal private GitHub repository. You can browse it anytime at `github.com/[your-username]/emutastic-saves`. You'll see:
@@ -69,6 +85,8 @@ emutastic-saves/
 ```
 
 Each upload creates a commit, so you get full version history for every save file. If a save ever gets corrupted, you can revert to a previous version using GitHub's web UI.
+
+PCs using the per-PC option have their own repository alongside it, named `emutastic-saves-[machine-name]`, with the same layout.
 
 ## Sharing Saves With Friends
 
@@ -102,6 +120,8 @@ Configure in Preferences → Backups:
 - **Manual only** — Saves are only synced when you click "Sync Now."
 
 ## Troubleshooting
+
+**First stop: the sync log.** Every sync writes a line-by-line account to `Logs\cloudsync.log` in your data folder — what was uploaded, downloaded, removed, or failed and why. See [[Log Files|Log-Files]] for details. If you report a sync problem, attaching this log is the most useful thing you can do.
 
 **"Not signed in" after reopening the app**
 Your token may have been revoked (e.g., from github.com/settings/applications) or expired after 1 year of inactivity. Click "Sign in with GitHub" to re-authorize.
