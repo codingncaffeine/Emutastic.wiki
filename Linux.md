@@ -39,7 +39,7 @@ The Linux port versions on its own pre-1.0 line (0.x) — release numbers don't 
 
 **Cores** — downloaded from the Linux libretro buildbot (`.so` instead of `.dll`); same core lineup and priorities as Windows.
 
-**Not yet ported** — [[ROM Hacks|ROM-Hacks]] (IPS/BPS/UPS patching) and slang shader presets. GameCube and Dreamcast run but are still being performance-tuned on Linux.
+**Not yet ported** — slang shader presets. GameCube and Dreamcast run but are still being performance-tuned on Linux.
 
 ## Building from source
 
