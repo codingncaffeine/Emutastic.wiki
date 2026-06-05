@@ -27,6 +27,7 @@
 **Technical**
 - [[Emulation Timing]]
 - [[Libretro Cores|Cores]]
+- [[Log Files|Log-Files]]
 
 **Legal**
 - [[Privacy Policy|Privacy-Policy]]
