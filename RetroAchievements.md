@@ -8,8 +8,8 @@ Emutastic supports [RetroAchievements](https://retroachievements.org/) using the
 
 What this means for users:
 
-- **You'll see a message from RetroAchievements that Emutastic is not a recognized / approved emulator whenever Hardcore Mode is on. This is expected, not a bug** — it's the server telling you this client isn't on the approved-emulator list yet. Hardcore Mode ships **on by default** (per RA's recommendation), so most people will see it until approval completes. Achievements still unlock; they just count as softcore.
-- The Hardcore toggle in Preferences → RetroAchievements still works locally — save states / rewind / slow-motion are disabled when it's on, mirroring the rule set RA enforces. If you'd rather not see the not-approved message in the meantime, turn Hardcore Mode off; softcore unlocks are unaffected.
+- **With Hardcore Mode on you'll get an "Unknown emulator" toast from RetroAchievements at game start. This is expected, not a bug** — it's the server telling you this client isn't on the approved-emulator list yet. Hardcore Mode ships **on by default** (per RA's recommendation), so most people will see it until approval completes. Achievements still unlock; they just count as softcore.
+- The Hardcore toggle in Preferences → RetroAchievements still works locally — save states / rewind / slow-motion are disabled when it's on, mirroring the rule set RA enforces. If you'd rather not see the "Unknown emulator" toast in the meantime, turn Hardcore Mode off; softcore unlocks are unaffected.
 - The RA server will see unlocks you earn in hardcore mode but won't credit them as hardcore on the leaderboard until Emutastic is on the approved-emulator list. They'll silently count as softcore unlocks instead.
 - We send a proper `Emutastic/<version> (<OS>)` User-Agent so the server can identify the client, but identification alone isn't approval — the formal review from RAdmin / SnowPin is what flips the switch.
 
