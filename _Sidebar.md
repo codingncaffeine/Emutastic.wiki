@@ -5,6 +5,7 @@
 - [[Sega Saturn|Sega-Saturn]]
 - [[Dreamcast]]
 - [[PlayStation]]
+- [[PlayStation 2|PlayStation-2]]
 - [[PlayStation Portable]]
 - [[TurboGrafx-CD]]
 - [[Neo Geo]]

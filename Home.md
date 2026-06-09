@@ -12,6 +12,7 @@ These notes document real problems encountered while building the frontend and t
 - [[Sega Saturn]] — Mednafen Saturn default, Kronos SINGLE_SESSION save-state caveat, BIOS filenames
 - [[Dreamcast]] — VMU saves, 30fps timing, audio-drain loop
 - [[PlayStation]] — Beetle PSX HW default, PGXP / upscaling options, OpenGL backend, multi-disc handling
+- [[PlayStation 2|PlayStation-2]] — LRPS2 (PCSX2): Direct3D 11 vs experimental Vulkan (paraLLEl-GS), the DX11 high-res limitation, supersampling, BIOS, achievements
 - [[PlayStation Portable]] — PPSSPP: context destruction skip on close
 - [[TurboGrafx-CD]] — Beetle PCE Fast core, CHD + cue/bin support, RetroAchievements gotchas
 - [[Neo Geo]] — Geolith core, `.neo` ROM format, BIOS requirements
