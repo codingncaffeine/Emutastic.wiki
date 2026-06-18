@@ -15,6 +15,7 @@
 - [[Atari Jaguar]]
 
 **Features**
+- [[EmuTV]]
 - [[Artwork & Metadata|Artwork-and-Metadata]]
 - [[Cheats]]
 - [[Cloud Sync|Cloud-Sync]]
