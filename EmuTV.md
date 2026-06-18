@@ -1,4 +1,4 @@
-# EmuTV
+![EmuTV](https://raw.githubusercontent.com/codingncaffeine/Emutastic/main/Emutastic/Assets/banners%20and%20icons/emutv_banner.png)
 
 EmuTV is a controller-only, big-screen ("10-foot") front end for the couch. Instead of the mouse-and-keyboard library, it gives you a TV-style interface you drive entirely with a gamepad — browse your consoles and games, launch them, and manage save states without leaving the sofa.
 
