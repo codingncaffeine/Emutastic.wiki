@@ -19,6 +19,7 @@ These notes document real problems encountered while building the frontend and t
 - [[Vectrex]] — HW OpenGL: FBO sizing, readback dimensions, AR correction, game overlays
 - [[Philips CD-i]] — SAME CDi: BIOS, analog limitations, button 3 mapping
 - [[Atari Jaguar]] — Virtual Jaguar: known upstream DSP audio bug affecting voice samples on a handful of titles
+- [[Tiger Game.com|Tiger-Game.com]] — Tigerbyte: our own from-scratch core, the touchscreen as a pointer device, system-ROM setup
 
 ## Features
 
