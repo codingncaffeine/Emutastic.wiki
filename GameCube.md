@@ -56,6 +56,14 @@ Dolphin renders at native 640x480 (480p). Internal resolution upscaling dramatic
 
 All options take effect immediately without restarting the game. Performance at 3x–4x is smooth on modern GPUs; 5x–6x is viable on high-end cards but may cause frame drops in GPU-heavy scenes.
 
+## GameCube BIOS (IPL) — optional
+
+Dolphin runs GameCube games without a BIOS, but some titles render text through the console's built-in font ROM and show missing or misplaced text on the bundled replacement fonts. Providing a real IPL dump fixes this: drop the `.ipl`/`.bin` file (or a zip containing it) onto **Preferences → System Files** — it's recognized by checksum or content and filed automatically (`System\GC\USA|JAP|EUR\IPL.bin`; NTSC dumps cover both USA and Japan). Files placed in subfolders of your GameCube ROM folder are picked up too. The dump is mirrored into Dolphin's search path at launch; with one present, the official fonts load even though the boot animation stays skipped (`dolphin_skip_gc_bios`).
+
+## Texture packs (early)
+
+Right-click a GameCube game → **Install Texture Pack…** to load a Dolphin-format texture pack (PNG packs organized by game ID). The pack is placed where Dolphin reads custom textures and enabled per game; toggle it from the game card's **…** menu. Game IDs are read from `.iso`/`.gcm` headers — compressed formats like `.rvz` need the pack to ship its own game-ID folder.
+
 ## AMD / Intel GPU Compatibility Mode
 
 Some AMD Radeon (notably integrated/laptop chips on Minisforum-class mini PCs) and Intel Arc GL drivers misrender Dolphin libretro's framebuffer indirection — the game ends up tucked into the bottom-left corner of the window with the rest of the area blank. NVIDIA's GL driver tolerates the FBO indirection fine; AMD/Intel sometimes don't.

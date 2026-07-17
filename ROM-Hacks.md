@@ -1,12 +1,12 @@
 # ROM Hacks
 
-Emutastic can apply an **IPS, BPS, or UPS** patch to a base ROM and add the result as its own game — without modifying or duplicating the original. The patch is applied to the ROM data **in memory** the moment you launch, so what's on disk stays a clean, untouched copy.
+Emutastic can apply an **IPS, BPS, or UPS** patch to a base ROM and add the result as its own game — without modifying the original. The patch is applied to the ROM data at launch — in memory for most cores, or as an automatically staged patched copy (in `[DataRoot]/PatchedRoms/`) for cores that load games by file path — so your original ROM always stays a clean, untouched copy.
 
 ## Applying a hack
 
 1. Import the base ROM the hack was made for into your library as usual.
 2. Right-click the game → **Apply ROM Hack…**
-3. Pick the patch file (`.ips`, `.bps`, or `.ups`).
+3. Pick the patch file (`.ips`, `.bps`, or `.ups`) — or the hack's downloaded `.zip` directly; the patch inside is found automatically.
 4. Give the hack a name.
 5. It appears as a **separate library entry** alongside the original.
 
@@ -30,7 +30,7 @@ XDelta / VCDIFF patches are not supported.
 
 ## Supported systems
 
-ROM hacks work on **cartridge systems** — the ones whose cores load the ROM into memory:
+ROM hacks work on **cartridge systems**, on every core for those systems:
 
 NES, Famicom Disk System, SNES, Game Boy, Game Boy Color, Game Boy Advance, Nintendo 64, Genesis / Mega Drive, Sega 32X, Master System, Game Gear, SG-1000, TurboGrafx-16, Virtual Boy, Atari 2600, Atari 7800, Atari Jaguar, ColecoVision, Magnavox Odyssey².
 
@@ -58,8 +58,22 @@ If you instead import an **already-patched** ROM as a standalone file (rather th
 - The hack's link to its patch is stored in the library database, so the *entry* syncs with [[Cloud Sync|Cloud-Sync]] — but the **patch file and base ROM are not synced**. On a second PC, re-apply the patch (or copy your `RomPatches` folder and base ROM across).
 - Deleting a hacked entry from the library leaves the patch file in place (like artwork).
 
+## NES HD packs (Mesen)
+
+NES also supports **Mesen HD packs** — high-resolution graphics and remastered audio rendered by the Mesen core (install it from Preferences → Cores):
+
+1. Right-click the game → **Apply ROM Hack / HD Pack…** and pick the pack archive exactly as downloaded — nested "unzip me first" bundles work as-is.
+2. The pack is matched to the game and kept in a per-game mod library.
+3. Choose the active mod from the game card's **…** menu → **HD Mod** (None or any installed mod; mods can be renamed there too). The game launches on Mesen automatically while a mod is active.
+
+Packs built for **Mesen 2** (HD pack format v107+) can't run on the libretro core — they're labeled as unsupported instead of failing silently. Packs that embed a ROM patch drop RetroAchievements to softcore for the session (the running game differs from the file on disk).
+
+## RetroAchievements
+
+Hacked entries are identified by their **patched** content: hacks that RetroAchievements recognizes earn on their own sets, and unrecognized hacks show as unsupported rather than crediting the base game.
+
 ## Limitations
 
 - One patch per hacked entry. To stack multiple patches, apply them externally first and import the result as a pre-patched ROM.
-- The base ROM must be a single cartridge-style file the core loads from memory. Multi-disc / disc-image hacks aren't supported.
+- The base ROM must be a single cartridge-style file. Multi-disc / disc-image hacks aren't supported.
 - Emutastic applies existing patches — it isn't a tool for *creating* ROM hacks.

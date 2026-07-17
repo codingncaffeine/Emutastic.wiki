@@ -16,6 +16,8 @@ The PSP renders natively at 480x272. PPSSPP's OpenGL renderer supports substanti
 
 All options take effect immediately without restarting the game. Texture scaling (`xbrz 3x/4x`) is the most GPU-intensive option — lower it first if performance drops.
 
+**Texture packs (early):** right-click a PSP game → **Install Texture Pack…** to load a PPSSPP-format replacement texture pack (archives organized by the game's ID, e.g. a `ULUS…` folder). The pack is placed in PPSSPP's `TEXTURES` folder and enabled per game (`ppsspp_texture_replacement`); toggle it from the game card's **…** menu. Applies at launch — packs only change the textures they include, so how visible the effect is depends on the pack's coverage.
+
 ## Teardown
 
 The OpenGL `context_destroy` callback is **skipped** on window close. Calling it crashes the libretro PPSSPP core — its GPU thread is still running cleanup and the callback interferes with that process.
