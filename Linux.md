@@ -33,7 +33,7 @@ The Linux port versions on its own pre-1.0 line (0.x) — release numbers don't 
 - `vulkan_debug.txt` never appears — the Linux port renders everything through OpenGL.
 - One extra: `emulator-host.log` — games run in a separate host process on Linux, which logs there instead of `emulator.log` (the library process keeps `emulator.log`).
 
-**[[Cloud Sync|Cloud-Sync]]** — fully interoperable with Windows: one shared repository serves both platforms (battery saves are keyed by ROM hash, so both installs must import the same ROM files). The per-PC repository toggle works the same.
+**[[Cloud Sync|Cloud-Sync]]** — the same per-PC backup as on Windows, in the same repository format. The sign-in and the encryption passphrase are kept in the desktop keyring.
 
 **Recording** — always the ffmpeg/x264 software path (no Windows.Graphics.Capture on Linux). `ffmpeg` must be on PATH; the `.deb` declares it.
 

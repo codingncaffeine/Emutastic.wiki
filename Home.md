@@ -25,7 +25,7 @@ These notes document real problems encountered while building the frontend and t
 
 - [[Artwork & Metadata|Artwork-and-Metadata]] — OpenVGDB by default (no account); ScreenScraper becomes primary when you log in, adding 3D box art and manuals
 - [[Cheats]] — per-game cheats, library database import, code formats per system
-- [[Cloud Sync]] — GitHub-based battery save and database sync across PCs, optional AES-256-GCM encryption
+- [[Cloud Sync]] — back up each PC's battery saves and library database to its own private GitHub repository, optional AES-256-GCM encryption
 - [[Disc-Based Systems]] — .cue/.chd support, region detection, BIOS lookup
 - [[Disk Swapping]] — multi-disc auto-bundling, in-game swap chord, per-console behavior
 - [[Portable Mode]] — USB-friendly self-contained install, `portable.txt` and `--portable` triggers

@@ -1,18 +1,20 @@
 # Cloud Sync
 
-Sync your battery saves and library database across multiple PCs using your GitHub account. A private repository is created automatically — no setup required beyond signing in. PCs can also opt out of sharing and keep their own private cloud backup instead — see [One shared repo, or one per PC](#one-shared-repo-or-one-per-pc).
+Back up this PC's battery saves, memory cards and library database to a private GitHub repository. The repository is created automatically — no setup required beyond signing in. Every PC keeps its own repository, so a new or reinstalled PC can never overwrite progress made on another one — see [One repository per PC](#one-repository-per-pc).
 
 ## What Gets Synced
 
 | Data | Synced? | When |
 |------|---------|------|
 | Battery saves (.srm) | Yes | On game close (upload) and game launch (download) |
-| Library database | Yes | During "Sync Now" (full bidirectional sync) |
+| Memory cards and save folders | Yes | On game close (upload) and game launch (download) |
+| Library database | Yes | During a full sync (app start, sign-in, "Sync Now") |
 | Save states | No | Too large for some consoles (PSP/PS2/GameCube states can exceed 250MB) |
+| HD texture packs, BIOS and system files | No | Not saves — they stay on this PC |
 | Artwork / video snaps | No | Re-downloaded on demand from ScreenScraper / libretro |
 | Screenshots / recordings | No | Local only |
 
-The library database includes your game metadata, ratings, favorites, collections, play time, **per-game notes**, and RetroAchievements cache — everything needed to rebuild your library view on a second PC. Because your notes are stored in the library database, they sync across PCs automatically — no separate setup or upload.
+The library database includes your game metadata, ratings, favorites, collections, play time, **per-game notes**, and RetroAchievements cache — everything needed to rebuild your library view after a reinstall. Because your notes are stored in the library database, they're backed up with it automatically — no separate setup or upload.
 
 ## Setup
 
@@ -20,7 +22,7 @@ The library database includes your game metadata, ratings, favorites, collection
 2. Click **Sign in with GitHub**
 3. A code appears in the app (e.g., `WDJB-MJHT`) and your browser opens to `github.com/login/device`
 4. Enter the code on GitHub and click **Authorize**
-5. Done — a private repo called `emutastic-saves` is created under your GitHub account
+5. Done — a private repo named after this PC (e.g. `emutastic-saves-gamingrig`) is created under your GitHub account
 
 You only sign in once. The token is stored securely on your PC and persists across app restarts.
 
@@ -28,25 +30,19 @@ You only sign in once. The token is stored securely on your PC and persists acro
 
 ## How It Works
 
-**On game close:** Your battery save (.srm) is automatically uploaded to the `emutastic-saves` repo. This happens silently in the background — you won't notice any delay.
+**On game close:** Your battery save, and any memory cards or save folders the game wrote, are uploaded to this PC's repository. This happens silently in the background — you won't notice any delay.
 
-**On game launch:** Before the core loads your save, Emutastic checks whether the remote save is newer than the local one. If you played on another PC since your last session here, the newer save is downloaded automatically. If your local save is already current, no download happens.
+**On game launch:** Before the core loads your save, Emutastic checks whether this PC's backup holds a newer copy than the local one (after a reinstall, for example) and downloads it if so. If your local save is already current, no download happens.
 
-**Sync Now:** Click this button in Preferences → Backups to run a full bidirectional sync. This compares every battery save and the library database against the remote, uploading anything newer locally and downloading anything newer remotely. Use this when setting up a second PC or after playing offline for a while.
+**Sync Now:** Click this button in Preferences → Backups to run a full bidirectional sync. This compares every save and the library database against this PC's repository, uploading anything newer locally and downloading anything missing or newer in the backup. Use it after a reinstall or after playing offline for a while. The status bar shows which step the sync is on and how many files have moved, and the same appears beside Sync Now. Pressing Sync Now while a sync is already running waits for that sync to finish.
 
-**Only changes transfer.** A sync where nothing changed reports `0 up, 0 down`. Downloaded files keep the timestamp they were uploaded with, so a file you only ever downloaded is never mistaken for a local edit. The library database is compared by content, and each PC tracks what it last synced — your changes upload, another machine's changes download, and an unchanged database transfers nothing.
+**Only changes transfer.** A sync where nothing changed reports `0 up, 0 down`. Downloaded files keep the timestamp they were uploaded with, so a file you only ever downloaded is never mistaken for a local edit. The library database is compared by content — your changes upload, a restored backup downloads, and an unchanged database transfers nothing.
 
-## One Shared Repo, or One Per PC
+## One Repository Per PC
 
-By default every PC signed into the same GitHub account shares one repository (`emutastic-saves`), which is what makes saves and your library follow you between machines.
+Every PC signed into your GitHub account backs up to its own repository, named after the PC (e.g. `emutastic-saves-gamingrig`). A PC never reads another PC's repository, so a new or reinstalled PC can't overwrite progress made elsewhere and never pulls in saves it didn't make. Signing in again on a reinstalled PC with the same name restores that PC's backup.
 
-If you *don't* want a particular PC to participate in that — a kids' PC, a test machine, a PC whose library you deliberately keep different — turn on **Make this PC unique — don't share saves or library with other PCs** in Preferences → Backups. That PC then backs up to its own repository, named after the machine (e.g. `emutastic-saves-gamingrig`):
-
-- Its saves and library database are still backed up to the cloud
-- They stay unique to that PC — they won't appear on your other machines, and your other machines can never overwrite them
-- The setting is per-PC: each machine decides for itself, and flipping it never deletes anything — both repositories remain in your GitHub account
-
-Turning the toggle off rejoins the shared repository, with the normal newer-wins rules deciding what transfers on the next sync.
+Versions before 1.8.8 shared one `emutastic-saves` repository between PCs unless **Make this PC unique** was turned on. That option is gone. After updating, the first sync creates this PC's own repository and backs its saves up there. The old shared repository stays in your GitHub account untouched; you can delete it from its GitHub settings page once you no longer need it.
 
 ## Encryption (Optional)
 
@@ -62,7 +58,7 @@ By default, saves are uploaded as-is to your private repo. Since the repo is pri
 - The passphrase is stored locally on your PC — it never leaves your machine and is never sent to GitHub
 - Encrypted files appear as `.enc` blobs in the repo — unreadable without the passphrase
 
-**On a second PC:** Enter the same passphrase in Preferences → Backups. Files are decrypted locally after download. A wrong passphrase produces a clear error — your local saves are never overwritten with garbage.
+**After a reinstall:** Enter the same passphrase in Preferences → Backups. Files are decrypted locally after download. A wrong passphrase produces a clear error — your local saves are never overwritten with garbage. Keep the passphrase somewhere safe: the backup can't be restored without it.
 
 **Changing your passphrase:** If you need to change your passphrase, disable encryption, run "Sync Now" (uploads everything unencrypted), then re-enable with the new passphrase and sync again. There is no in-place re-encryption.
 
@@ -70,23 +66,21 @@ By default, saves are uploaded as-is to your private repo. Since the repo is pri
 
 ## Viewing Your Saves on GitHub
 
-Your `emutastic-saves` repo is a normal private GitHub repository. You can browse it anytime at `github.com/[your-username]/emutastic-saves`. You'll see:
+This PC's repository is a normal private GitHub repository. You can browse it anytime at `github.com/[your-username]/emutastic-saves-[pc-name]`. You'll see:
 
 ```
-emutastic-saves/
+emutastic-saves-[pc-name]/
   BatterySaves/
     NES/
       abc123.srm
     SNES/
       def456.srm
     ...
-  library.db
+  library.[pc-name].db
   manifest.json
 ```
 
 Each upload creates a commit, so you get full version history for every save file. If a save ever gets corrupted, you can revert to a previous version using GitHub's web UI.
-
-PCs using the per-PC option have their own repository alongside it, named `emutastic-saves-[machine-name]`, with the same layout.
 
 ## Sharing Saves With Friends
 
@@ -121,7 +115,7 @@ Configure in Preferences → Backups:
 
 ## Troubleshooting
 
-**First stop: the sync log.** Every sync writes a line-by-line account to `Logs\cloudsync.log` in your data folder — what was uploaded, downloaded, removed, or failed and why. See [[Log Files|Log-Files]] for details. If you report a sync problem, attaching this log is the most useful thing you can do.
+**First stop: the sync log.** Every sync writes a line-by-line account to `Logs\cloudsync.log` in your data folder — what it plans to upload and download, its progress, what failed and why (including GitHub's rate-limit replies), and how long it took. See [[Log Files|Log-Files]] for details. If you report a sync problem, attaching this log is the most useful thing you can do.
 
 **"Not signed in" after reopening the app**
 Your token may have been revoked (e.g., from github.com/settings/applications) or expired after 1 year of inactivity. Click "Sign in with GitHub" to re-authorize.
@@ -129,8 +123,11 @@ Your token may have been revoked (e.g., from github.com/settings/applications) o
 **Sync fails with network errors**
 Check your internet connection. Uploads and downloads fail gracefully — your local saves are never affected by a sync failure. Retry with "Sync Now" when connectivity is restored.
 
-**Wrong passphrase on a second PC**
+**Wrong passphrase after a reinstall**
 You'll see a decryption error. The download is aborted and your local save (if any) is preserved. Re-enter the correct passphrase in Preferences → Backups.
 
-**Save conflict (played on two PCs offline)**
-Emutastic uses last-write-wins: the save with the more recent timestamp takes priority. If you played on PC-A and PC-B without syncing between them, the most recently modified save overwrites the other on the next sync.
+**Texture packs or BIOS files missing after a restore**
+They aren't part of the backup. Reinstall your HD texture packs, and put your BIOS and system files back in the System folder.
+
+**Which copy wins**
+Emutastic uses last-write-wins: when a save differs between this PC and its backup, the copy with the more recent timestamp is kept on the next sync.
