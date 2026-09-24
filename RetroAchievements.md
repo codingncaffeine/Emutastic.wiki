@@ -11,7 +11,7 @@ What this means for users:
 - **With Hardcore Mode on you'll get an "Unknown emulator" toast from RetroAchievements at game start. This is expected, not a bug** — it's the server telling you this client isn't on the approved-emulator list yet. Hardcore Mode ships **on by default** (per RA's recommendation), so most people will see it until approval completes.
 - **If you want to unlock standard achievements and stop the message, turn Hardcore Mode off** (Preferences → RetroAchievements). We'll announce once Emutastic is approved for hardcore.
 - The Hardcore toggle still works locally either way — save states / rewind / slow-motion are disabled when it's on, mirroring the rule set RA enforces.
-- The RA server will see unlocks you earn in hardcore mode but won't credit them as hardcore on the leaderboard until Emutastic is on the approved-emulator list. They'll silently count as softcore unlocks instead.
+- The RA server will see unlocks you earn in hardcore mode but won't credit them as hardcore on the leaderboard until Emutastic is on the approved-emulator list. They'll silently count as casual unlocks instead.
 - We send a proper `Emutastic/<version> (<OS>)` User-Agent so the server can identify the client, but identification alone isn't approval — the formal review from RAdmin / SnowPin is what flips the switch.
 
 Once the 6-month gate clears we'll submit the formal application. See the [[Hardcore Compliance|Hardcore-Compliance]] page for the line-by-line audit of how Emutastic implements each requirement on RA's checklist.
@@ -164,4 +164,4 @@ For achievements with measured progress ("3 of 5 rats killed"), rcheevos fires `
 
 Subscribe to the event and accumulate updates in a `ConcurrentDictionary<uint, AchievementInfo>` on the emu thread. **Don't write to disk from inside the event handler** — it runs on the latency-critical per-frame thread; a SQLite write there causes audio crackle and frame stalls. Flush the snapshot once at emulator close on a background `Task.Run`.
 
-Persist hardcore-mode at capture time and gate display on a match: softcore-captured "73%" is meaningless under hardcore (different ruleset, server resets state on mode switch).
+Persist hardcore-mode at capture time and gate display on a match: casual-captured "73%" is meaningless under hardcore (different ruleset, server resets state on mode switch).

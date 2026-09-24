@@ -2,7 +2,7 @@
 
 This page tracks how Emutastic implements every item in [RetroAchievements' hardcore-mode compliance requirements](https://docs.retroachievements.org/general/hardcore-compliance-requirements.html). Sections below mirror RA's own structure (A–H) and address each bullet on the official list.
 
-**Status**: Code implementation and documentation complete as of v1.6.5. The eligibility timeline (Section D) gates formal application until October 14, 2026 (six-month rule). A small number of optional / verification items remain — tracked at the bottom — but nothing on the auto-fail list is outstanding.
+**Status**: Re-audited September 23, 2026 against the current text of RA's page (last substantive change April 9, 2026; on June 30, 2026 RA renamed "Casual" to "Casual", and this page and the app follow that wording). Code and documentation are current as of v1.8.10, which added the two items the re-audit found: the achievement runtime now resets with the game, and disc swaps are checked by rcheevos. The eligibility timeline (Section D) gates formal application until October 14, 2026 (six-month rule). Optional items are tracked at the bottom; nothing on the auto-fail list is outstanding.
 
 ---
 
@@ -16,7 +16,7 @@ This page tracks how Emutastic implements every item in [RetroAchievements' hard
 
 > *Triggers must evaluate correctly. Measured and Trigger flags must work properly.*
 
-✅ Trigger evaluation is fully delegated to the rcheevos `rc_client` C library, which is the upstream reference implementation. Frontend exposes the standard libretro `RETRO_MEMORY_*` regions, with pointers cached before `rc_client_begin_identify_and_load_game` so address validation succeeds during load.
+✅ Trigger evaluation is fully delegated to the rcheevos `rc_client` C library, which is the upstream reference implementation (12.5.0 as of v1.8.10). Frontend exposes the standard libretro `RETRO_MEMORY_*` regions, with pointers cached before `rc_client_begin_identify_and_load_game` so address validation succeeds during load. A game reset resets the runtime too (`rc_client_reset` runs alongside `retro_reset`, from the overlay's Reset button and when rcheevos itself requests one), so hit counts and active leaderboard attempts never carry across a reset.
 
 **Code reference:** P/Invoke layer — [`RcheevosInterop.cs`](https://github.com/codingncaffeine/Emutastic/blob/main/Emutastic/Services/RcheevosInterop.cs). `rc_client` wrapper — [`RetroAchievementsClient.cs`](https://github.com/codingncaffeine/Emutastic/blob/main/Emutastic/Services/RetroAchievementsClient.cs) (`CacheMemoryRegions`, `OnReadMemory`, `LoadGame`).
 
@@ -46,7 +46,7 @@ This page tracks how Emutastic implements every item in [RetroAchievements' hard
 
 > *If you ship a Windows version of the emulator, please investigate adding RAIntegration DLL support.*
 
-➖ Not applicable. RAIntegration is the achievement-author toolkit, used for designing and debugging new sets. Emutastic targets players, not authors. The recommendation does not affect player-facing approval.
+➖ Not implemented. RAIntegration is the achievement-author toolkit (set design and debugging). RA lists it as optional, with a stated consequence: an emulator without it gets an info blurb on RA's Downloads page and its players see a warning when opening tickets. Emutastic accepts that consequence for now; adding the DLL bridge is tracked under Residual items.
 
 > *Save files should use standard formats compatible with other emulators of the same system.*
 
@@ -64,9 +64,9 @@ This page tracks how Emutastic implements every item in [RetroAchievements' hard
 
 * **Built-in cheat engine**: Emutastic's cheats system funnels every apply path through `ApplyAllCheats`, which short-circuits when hardcore is active. `_frontendArCheats` is forced empty, making the per-frame Action Replay write path a no-op. The in-game Cheats menu button is hidden from the HUD.
 * **Mountable cheat devices**: No GameShark / Game Genie / Pro Action Replay device emulation is shipped. Cheat *codes* are applied via the libretro `retro_cheat_set` interface, which the same gate blocks.
-* **External cheat files**: Cheats are stored as per-game JSON; the gate above prevents them from being read into core RAM in hardcore. The one cheats path Emutastic cannot reach from the frontend is PPSSPP's `cheats/<DiscID>.ini`, which the PPSSPP core reads directly without going through `retro_cheat_set` and which has no libretro environment callback for the frontend to signal hardcore state. To stay compliant, Emutastic **refuses hardcore mode on the PlayStation Portable system entirely** — launching a PSP game while hardcore is enabled drops to softcore for that session with a transient message explaining why. Achievements still track, just on the softcore leaderboard. The restriction lifts when upstream PPSSPP gains a hardcore-aware behavior in libretro mode.
+* **External cheat files**: Cheats are stored as per-game JSON; the gate above prevents them from being read into core RAM in hardcore. The one cheats path Emutastic cannot reach from the frontend is PPSSPP's `cheats/<DiscID>.ini`, which the PPSSPP core reads directly without going through `retro_cheat_set` and which has no libretro environment callback for the frontend to signal hardcore state. To stay compliant, Emutastic **refuses hardcore mode on the PlayStation Portable system entirely** — launching a PSP game while hardcore is enabled drops to casual for that session with a transient message explaining why. Achievements still track, just on the casual leaderboard. The restriction lifts when upstream PPSSPP gains a hardcore-aware behavior in libretro mode.
 
-**Code reference:** PSP carve-out — [`EmulatorWindow.xaml.cs`](https://github.com/codingncaffeine/Emutastic/blob/main/Emutastic/Views/EmulatorWindow.xaml.cs) (`InitRetroAchievements`, the `effectiveHardcore` snapshot path that demotes PSP launches to softcore).
+**Code reference:** PSP carve-out — [`EmulatorWindow.xaml.cs`](https://github.com/codingncaffeine/Emutastic/blob/main/Emutastic/Views/EmulatorWindow.xaml.cs) (`InitRetroAchievements`, the `effectiveHardcore` snapshot path that demotes PSP launches to casual).
 
 **Code reference:** Chokepoint gate — [`EmulatorWindow.xaml.cs`](https://github.com/codingncaffeine/Emutastic/blob/main/Emutastic/Views/EmulatorWindow.xaml.cs) (`ApplyAllCheats`). All callers route through it: launch-time apply, post-state-load re-apply, `ExecuteCheatsApplyOnEmuThread`, in-game editor save. Per-frame AR write — same file (`ApplyFrontendArToRam`, early-returns when `_frontendArCheats` is empty). Cheat-support classification — [`CheatSupport.cs`](https://github.com/codingncaffeine/Emutastic/blob/main/Emutastic/Services/CheatSupport.cs).
 
@@ -101,13 +101,13 @@ All paths funnel through `RequestLoad`, which short-circuits with a 4-second tra
 
 **Code reference:** No disable code exists. Toast wiring at [`EmulatorWindow.xaml.cs`](https://github.com/codingncaffeine/Emutastic/blob/main/Emutastic/Views/EmulatorWindow.xaml.cs) (`_raClient.AchievementTriggered`, `_raClient.GameCompleted`).
 
-> *If the emulator supports a resume/quick resume feature, the resumed session must drop to Softcore.*
+> *If the emulator supports a resume/quick resume feature, the resumed session must drop to Casual.*
 
 ➖ Not applicable. Emutastic does not implement "resume on launch" or "quick resume". Each launch is a fresh session.
 
-> *Switching from softcore to hardcore is not allowed mid-session. This action must result in a full reset of the game. Switching from hardcore to softcore is allowed mid-session.*
+> *Switching from casual to hardcore is not allowed mid-session. This action must result in a full reset of the game. Switching from hardcore to casual is allowed mid-session.*
 
-✅ The hardcore toggle lives in Preferences (main window), which is not reachable while a game is running — Preferences requires the user to close the emulator window first. Any toggle change therefore applies only to the next launch, which is by construction a fresh session. As an additional defense, the hardcore flag is snapshotted into `_raHardcoreActive` at `InitRetroAchievements` time and never re-read during the session, so future changes to the Preferences window cannot regress this.
+✅ The hardcore setting is read exactly once per launch: it is snapshotted into `_raHardcoreActive` inside `InitRetroAchievements`, before the game runs its first frame, and never re-read during the session. Preferences *is* reachable while a game is running (the in-game overlay's Edit Controls button opens it, and the library window stays open behind the game), so the toggle can be flipped mid-session — but the running session keeps the mode it launched with. Turning hardcore on therefore never takes effect on a running game; it applies to the next launch, which is by construction a fresh session with a full game load. Turning it off mid-session likewise waits for the next launch, which is stricter than RA requires.
 
 **Code reference:** Snapshot and helper — [`EmulatorWindow.xaml.cs`](https://github.com/codingncaffeine/Emutastic/blob/main/Emutastic/Views/EmulatorWindow.xaml.cs) (`_raHardcoreActive` field, `IsHardcoreActive()`, snapshot assignment inside `InitRetroAchievements`). Toggle UI — [`PreferencesWindow.xaml`](https://github.com/codingncaffeine/Emutastic/blob/main/Emutastic/Views/PreferencesWindow.xaml) (`RAHardcoreToggle`).
 
@@ -123,29 +123,37 @@ All paths funnel through `RequestLoad`, which short-circuits with a 4-second tra
 
 **Code reference:** Verification by negative — search the [main repo](https://github.com/codingncaffeine/Emutastic) for `RamWatch`, `MemoryEditor`, `Debugger`, `TAS`, `InputReplay`, or `MovieRecord`. No matches.
 
+**Disc swaps** (not a listed bullet, but the same integrity concern): rcheevos verifies every inserted disc against the loaded game through `rc_client_begin_identify_and_change_media`, and drops a hardcore session to casual itself when the disc is not recognised. The Windows build has no user-facing disc-swap control yet; its internal `SwapDisc` helper refuses to run in a hardcore session because it cannot supply the disc file for that check. The Linux and macOS builds, which do expose a swap chord, resolve the next disc from the launch playlist and route it through that call.
+
 ---
 
 ## C. Identity and Integrity of the Client
 
 > *Format: `EmulatorName/v1.0.0 (OSName 10.0) core_name/v0.5.0`*
 
-Emutastic sends, on both the rcheevos HTTP client and the public Web API client:
+Emutastic sends, on the rcheevos HTTP client (every login, identify, unlock and leaderboard request):
 
 ```
-Emutastic/<version> (Windows 10)
+Emutastic/1.8.10 (Windows 11) mesen_libretro/0.9.9
 ```
 
-The product/OS portion satisfies RA's unique-UA requirement on its own. A `core_name/<core_version>` suffix to identify the active libretro core per request is on the roadmap and will appear here once shipped.
+and on the public Web API client, which is not tied to a running core:
+
+```
+Emutastic/1.8.10 (Windows 11)
+```
+
+All three segments of RA's format are present on gameplay traffic. The core segment is stamped from the loaded core's `retro_get_system_info()` name and version before the client's first request (`SetCoreContext`), and both tokens are sanitised so the header stays a valid product token (spaces and slashes become dashes).
 
 **Code reference:** UA builder — [`EmutasticUserAgent.cs`](https://github.com/codingncaffeine/Emutastic/blob/main/Emutastic/Services/EmutasticUserAgent.cs) (`Build`). rcheevos HTTP client wiring — [`RetroAchievementsClient.cs`](https://github.com/codingncaffeine/Emutastic/blob/main/Emutastic/Services/RetroAchievementsClient.cs) (`CreateRcheevosHttp`). Web API HTTP client wiring — [`RetroAchievementsService.cs`](https://github.com/codingncaffeine/Emutastic/blob/main/Emutastic/Services/RetroAchievementsService.cs) (`BuildHttp`).
 
 > *Segment A (Required): The emulator name and version. Versions must be numeric and incrementing, with the exception of an optional 'v' prefix.*
 
-✅ Emutastic uses semantic versioning (1.6.5 as of this release), numeric and incrementing across every release tag.
+✅ Emutastic uses semantic versioning (1.8.10 as of this release), numeric and incrementing across every release tag. The Windows, Linux and macOS builds are one emulator to RA: all three identify as `Emutastic/` and, since September 23, 2026, share one version line (the Linux and macOS ports moved from their own 0.x numbering to 1.8.10 so the "numeric and incrementing" rule holds for the name as a whole). The OS segment tells the platforms apart.
 
 > *Segment B (Optional): The operating system name and version.*
 
-✅ Reported as `Windows 10` or `Windows 11` based on the OS build number (build ≥ 22000 reports as Windows 11). The numeric build number is appended in parentheses.
+✅ Reported as `Windows 10` or `Windows 11` based on the OS build number (build ≥ 22000 reports as Windows 11). The Linux and macOS builds report their distribution or OS name in the same position.
 
 > *Segment C (Optional but strongly advised): The core name and version. Versions should ideally be numeric or follow semver conventions.*
 
@@ -163,13 +171,15 @@ The product/OS portion satisfies RA's unique-UA requirement on its own. A `core_
 
 ⏳ Pending. Emutastic is an original codebase, not a fork. First public release: April 14, 2026. Earliest application date: October 14, 2026.
 
+The Linux and macOS builds are ports of this codebase under the same name and User-Agent, first published June 9, 2026 and June 30, 2026 respectively. The application will be made once, for the emulator as a whole, on the Windows date; should RA treat the ports as separate emulators, their own six-month dates are December 9, 2026 and December 30, 2026.
+
 ---
 
 ## E. Defaults and UX
 
-> *When users log in to their RetroAchievements accounts, enabling hardcore by default is recommended, but not required. If softcore is the default, enabling hardcore must be one click/tap away and clearly indicated.*
+> *When users log in to their RetroAchievements accounts, enabling hardcore by default is recommended, but not required. If casual is the default, enabling hardcore must be one click/tap away and clearly indicated.*
 
-✅ Met. Fresh installs default to hardcore mode (per RA's recommendation). The toggle itself is reachable in one click: Preferences → RetroAchievements → "Hardcore Mode" toggle button. The toggle is clearly labelled and explains exactly what it disables. Existing users who had previously saved softcore keep their preference — only fresh installs are affected by the default.
+✅ Met. Fresh installs default to hardcore mode (per RA's recommendation). The toggle itself is reachable in one click: Preferences → RetroAchievements → "Hardcore Mode" toggle button. The toggle is clearly labelled and explains exactly what it disables. Existing users who had previously saved casual keep their preference — only fresh installs are affected by the default.
 
 **Code reference:** Toggle — [`PreferencesWindow.xaml`](https://github.com/codingncaffeine/Emutastic/blob/main/Emutastic/Views/PreferencesWindow.xaml) (`RAHardcoreToggle`). Default value — [`ConfigurationModels.cs`](https://github.com/codingncaffeine/Emutastic/blob/main/Emutastic/Configuration/ConfigurationModels.cs) (`HardcoreMode = true`).
 
@@ -232,7 +242,15 @@ None of the items below block any auto-fail criterion. They are noted for comple
 
 ### Hardcore default-on
 
-Section E recommends — but does not require — hardcore by default. Emutastic ships with hardcore as the default for fresh installs (as of v1.7.0). Existing users who had previously chosen softcore are not affected.
+Section E recommends — but does not require — hardcore by default. Emutastic ships with hardcore as the default for fresh installs (as of v1.7.0). Existing users who had previously chosen casual are not affected.
+
+### RAIntegration toolkit
+
+Section A recommends the RAIntegration DLL bridge for Windows builds. Not implemented; RA's stated consequence (a Downloads-page blurb and a ticket warning for players) is accepted for now.
+
+### Disc swap in the Windows build
+
+Section B's integrity rule for inserted media is enforced by refusing swaps in hardcore until the swap path can hand rcheevos the disc file. A user-facing swap control, when it arrives, must call `rc_client_begin_identify_and_change_media` with that file, as the Linux and macOS builds already do.
 
 ---
 

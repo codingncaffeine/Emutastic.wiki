@@ -66,7 +66,7 @@ NES also supports **Mesen HD packs** — high-resolution graphics and remastered
 2. The pack is matched to the game and kept in a per-game mod library.
 3. Choose the active mod from the game card's **…** menu → **HD Mod** (None or any installed mod; mods can be renamed there too). The game launches on Mesen automatically while a mod is active.
 
-Packs built for **Mesen 2** (HD pack format v107+) can't run on the libretro core — they're labeled as unsupported instead of failing silently. Packs that embed a ROM patch drop RetroAchievements to softcore for the session (the running game differs from the file on disk).
+Packs built for **Mesen 2** (HD pack format v107+) can't run on the libretro core — they're labeled as unsupported instead of failing silently. Packs that embed a ROM patch drop RetroAchievements to casual for the session (the running game differs from the file on disk).
 
 ## RetroAchievements
 
