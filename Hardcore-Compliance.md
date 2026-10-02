@@ -2,7 +2,7 @@
 
 This page tracks how Emutastic implements every item in [RetroAchievements' hardcore-mode compliance requirements](https://docs.retroachievements.org/general/hardcore-compliance-requirements.html). Sections below mirror RA's own structure (A–H) and address each bullet on the official list.
 
-**Status**: Re-audited September 23, 2026 against the current text of RA's page (last substantive change April 9, 2026; on June 30, 2026 RA renamed "Casual" to "Casual", and this page and the app follow that wording). Code and documentation are current as of v1.8.10, which added the two items the re-audit found: the achievement runtime now resets with the game, and disc swaps are checked by rcheevos. The eligibility timeline (Section D) gates formal application until October 14, 2026 (six-month rule). Optional items are tracked at the bottom; nothing on the auto-fail list is outstanding.
+**Status**: Re-audited September 23, 2026 against the current text of RA's page (last substantive change April 9, 2026; on June 30, 2026 RA renamed "Softcore" to "Casual", and this page and the app follow that wording). Code and documentation are current as of v1.8.10, which added the two items the re-audit found: the achievement runtime now resets with the game, and disc swaps are checked by rcheevos. The eligibility timeline (Section D) gates formal application until October 14, 2026 (six-month rule). Optional items are tracked at the bottom; nothing on the auto-fail list is outstanding.
 
 ---
 
