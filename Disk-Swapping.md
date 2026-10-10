@@ -18,7 +18,7 @@ The chord is **round-robin**: it cycles 1 → 2 → 3 → 1 again. RetroArch's d
 
 ### RetroAchievements and disc swaps
 
-With RetroAchievements signed in, every swap hands the inserted disc's file to rcheevos, which checks that the disc belongs to the game it identified at launch (from v1.9.2 on Windows; the Linux and macOS builds have done this since v1.8.10). The file comes from the launch playlist: entry N of the `.m3u` is disc N, which is how the cores number their images too. In a **hardcore** session this has two visible effects: a game that was not launched from an `.m3u` cannot swap (the status bar says so), because there is no file to verify; and a disc rcheevos does not recognise for the loaded game drops the session to casual, the HARDCORE pill goes away and a message explains why. FDS side changes are not a media change and are never checked. Details on the [[Hardcore Compliance|Hardcore-Compliance]] page.
+With RetroAchievements signed in, every swap hands the inserted disc's file to rcheevos, which checks that the disc belongs to the game it identified at launch (from v1.9.3 on Windows; the Linux and macOS builds have done this since v1.8.10). The file comes from the launch playlist: entry N of the `.m3u` is disc N, which is how the cores number their images too. In a **hardcore** session this has two visible effects: a game that was not launched from an `.m3u` cannot swap (the status bar says so), because there is no file to verify; and a disc rcheevos does not recognise for the loaded game drops the session to casual, the HARDCORE pill goes away and a message explains why. FDS side changes are not a media change and are never checked. Details on the [[Hardcore Compliance|Hardcore-Compliance]] page.
 
 ### Default chord rationale
 

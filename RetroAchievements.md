@@ -10,7 +10,7 @@ What this means for users until Emutastic is on RA's approved list:
 
 - **With Hardcore Mode on you'll get an "Unknown emulator" toast from RetroAchievements at game start. This is expected, not a bug** — it's the server telling you this client isn't on the approved-emulator list yet. Hardcore Mode ships **on by default** (per RA's recommendation), so most people will see it until approval completes.
 - **If you want to unlock standard achievements and stop the message, turn Hardcore Mode off** (Preferences → RetroAchievements). We'll announce once Emutastic is approved for hardcore.
-- The Hardcore toggle enforces the rules locally either way — save-state loading and cheats (the in-app cheats and, from v1.9.2, the cores' own cheat options) are blocked when it's on, and disc swaps are verified by rcheevos. Emutastic has no rewind, slow-motion or frame advance to disable.
+- The Hardcore toggle enforces the rules locally either way — save-state loading and cheats (the in-app cheats and, from v1.9.3, the cores' own cheat options) are blocked when it's on, and disc swaps are verified by rcheevos. Emutastic has no rewind, slow-motion or frame advance to disable.
 - The RA server will see unlocks you earn in hardcore mode but won't credit them as hardcore on the leaderboard until Emutastic is on the approved-emulator list. They'll silently count as casual unlocks instead.
 - We send a proper `Emutastic/<version> (<OS>) <core>/<version>` User-Agent so the server can identify the client, but identification alone isn't approval — the formal review from RAdmin / SnowPin is what flips the switch.
 
