@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Effective date**: 2026-09-23 (revised to cover cloud sync, EmuTV themes, SteamGridDB, arcade bezels, game manuals and the timed refreshes that exist as of v1.8.10; original policy 2026-05-17)
+**Effective date**: 2026-10-10 (revised to add the Steam store lookups the Windows platform makes, present since v1.9.1; the 2026-09-23 revision covered cloud sync, EmuTV themes, SteamGridDB, arcade bezels, game manuals and the timed refreshes as of v1.8.10; original policy 2026-05-17)
 **Applies to**: Emutastic for Windows (all versions)
 
 ## Summary
@@ -54,6 +54,7 @@ Every other request below happens only when the user does something.
 |---|---|---|---|
 | ScreenScraper API (`screenscraper.fr/api2/`) | User opted into artwork / metadata fetching and entered ScreenScraper credentials; also when the user downloads a game's manual | ScreenScraper credentials, ROM filenames / hashes | Cover art, screenshots, video previews, game metadata, PDF manuals |
 | SteamGridDB (`www.steamgriddb.com/api/v2/`) | Only when the user has entered their own SteamGridDB API key and fetches artwork | That API key and the game's title | Grid / cover images |
+| Steam store API and image CDN (`store.steampowered.com/api/appdetails`, `shared.akamai.steamstatic.com`) | A Steam game is added to the Windows platform through its `steam://` shortcut, or its artwork is refreshed | Anonymous request carrying the Steam app ID of that game (no Steam account, no key) | The store's public details for the app (title, developer, genres, release date, short description) and its library cover / hero images |
 | The Bezel Project (`raw.githubusercontent.com/thebezelproject/...`) | The user turns on an arcade bezel for a game | Anonymous request for the bezel file named after the arcade short name | Bezel PNG |
 | Arcade Italia / progettoSNAPS (`adb.arcadeitalia.net/service_scraper.php`) | Metadata refresh on an arcade game | Arcade game short name (e.g. `galaga`) | Title screen, marquee, flyer, screenshot URLs, metadata |
 | Libretro thumbnails (`thumbnails.libretro.com`) | Artwork fetch fallback when ScreenScraper / OpenVGDB don't have coverage | Anonymous request for `<system>/<category>/<title>.png` | PNG thumbnail image |
